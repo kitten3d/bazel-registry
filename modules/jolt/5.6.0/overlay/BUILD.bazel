@@ -1,0 +1,84 @@
+# Registry overlay — upstream ships no Bazel files. One target at the repo root
+# so consumers write @jolt and #include <Jolt/...>.
+#
+# Globs are sanctioned here by the workspace no-glob exception for vendored
+# third-party trees we don't author (widened to registry-overlay BUILD files,
+# 2026-07-24): we don't decide what is in this tree, and a hand-listed 140 srcs
+# + 353 hdrs would break on every version bump.
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+config_setting(
+    name = "dbg",
+    values = {"compilation_mode": "dbg"},
+)
+
+# The 5.6 GPU-compute backends for hair sim: gated behind JPH_USE_VK/_DX12/_MTL/
+# _CPU_COMPUTE in upstream's CMake, all default-off, and Compute/VK/IncludeVK.h
+# pulls <vulkan/vulkan.h> — building them would acquire a Vulkan dep.
+#
+# Backend directories only, NOT all of Jolt/Compute/**: upstream compiles
+# Compute/ComputeSystem.cpp and the four backend-neutral Compute/*.h
+# unconditionally, and Physics/Hair/HairSettings.h includes ComputeBuffer.h with
+# no guard, so dropping the whole tree fails to compile Physics/Hair/*.cpp.
+COMPUTE_BACKENDS = [
+    "Jolt/Compute/CPU/**",
+    "Jolt/Compute/DX12/**",
+    "Jolt/Compute/MTL/**",
+    "Jolt/Compute/VK/**",
+]
+
+cc_library(
+    name = "jolt",
+    # The two Shaders/*Wrapper.cpp the glob sweeps up are #ifdef'd on
+    # JPH_USE_CPU_COMPUTE, as ObjectStream/*.cpp are on JPH_OBJECT_STREAM: with
+    # neither define they compile to empty translation units.
+    srcs = glob(
+        ["Jolt/**/*.cpp"],
+        exclude = COMPUTE_BACKENDS,
+    ),
+    hdrs = glob(
+        [
+            "Jolt/**/*.h",
+            "Jolt/**/*.inl",
+        ],
+        exclude = COMPUTE_BACKENDS,
+    ),
+    copts = select({
+        "@platforms//os:windows": [],
+        "//conditions:default": ["-pthread"],
+    }),
+    # These PROPAGATE to consumers — that is the point. They are the Class-A
+    # defines packed into JPH_VERSION_ID, pinned HERE and nowhere else: a
+    # consumer that disagrees is caught at RegisterTypes(), which traces the
+    # offending define by name and aborts.
+    #
+    # Deliberately absent: JPH_DOUBLE_PRECISION, JPH_CROSS_PLATFORM_DETERMINISTIC
+    # (the engine's determinism law is same-binary only), JPH_PROFILE_ENABLED,
+    # JPH_EXTERNAL_PROFILE, JPH_DEBUG_RENDERER, JPH_OBJECT_STREAM,
+    # JPH_FLOATING_POINT_EXCEPTIONS_ENABLED, JPH_DISABLE_TEMP_ALLOCATOR,
+    # JPH_DISABLE_CUSTOM_ALLOCATOR.
+    #
+    # JPH_ENABLE_ASSERTS is only pinned here for -c dbg; Jolt's IssueReporting.h
+    # also turns it on by itself whenever NDEBUG is absent, so fastbuild has
+    # assertions and -c opt does not. That is consistent by construction —
+    # compilation mode applies to library and consumer alike.
+    #
+    # NO SIMD flags anywhere, here or in any consumer. Jolt's SIMD defines are
+    # auto-derived from compiler flags and excluded from the version check, and
+    # Bazel copts do not propagate — so a library/consumer mismatch links clean,
+    # runs clean, and silently computes different math. The fleet stance
+    # (D-P3.10) is toolchain baseline everywhere, which makes the mismatch
+    # structurally impossible.
+    defines = [
+        "JPH_OBJECT_LAYER_BITS=16",
+    ] + select({
+        ":dbg": ["JPH_ENABLE_ASSERTS"],
+        "//conditions:default": [],
+    }),
+    includes = ["."],
+    linkopts = select({
+        "@platforms//os:windows": [],
+        "//conditions:default": ["-pthread"],
+    }),
+    visibility = ["//visibility:public"],
+)

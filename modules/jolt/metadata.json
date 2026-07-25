@@ -1,0 +1,16 @@
+{
+    "homepage": "https://github.com/jrouwe/JoltPhysics",
+    "maintainers": [
+        {
+            "name": "Michael Field",
+            "github": "mfield4"
+        }
+    ],
+    "repository": [
+        "github:jrouwe/JoltPhysics"
+    ],
+    "versions": [
+        "5.6.0"
+    ],
+    "yanked_versions": {}
+}

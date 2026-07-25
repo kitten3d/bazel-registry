@@ -1,0 +1,9 @@
+{
+    "url": "https://github.com/jrouwe/JoltPhysics/archive/refs/tags/v5.6.0.tar.gz",
+    "integrity": "sha256-bgae4BckeMx4GCBHqsh+UxC6FKZ6UzSK4UzDeAH9P44=",
+    "strip_prefix": "JoltPhysics-5.6.0",
+    "overlay": {
+        "MODULE.bazel": "sha256-gS1iH9g1quMIKwuXpQ+WSCbZW6HO099cJWhGcdAoJ34=",
+        "BUILD.bazel": "sha256-aCYOK7m8JN1EivJAfwIuRy2YCupXcxh5RGfR32d/WMg="
+    }
+}
