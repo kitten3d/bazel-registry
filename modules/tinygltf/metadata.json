@@ -1,0 +1,16 @@
+{
+    "homepage": "https://github.com/syoyo/tinygltf",
+    "maintainers": [
+        {
+            "name": "Michael Field",
+            "github": "mfield4"
+        }
+    ],
+    "repository": [
+        "github:syoyo/tinygltf"
+    ],
+    "versions": [
+        "2.9.6"
+    ],
+    "yanked_versions": {}
+}
