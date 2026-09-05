@@ -1,0 +1,5 @@
+{
+    "url": "https://github.com/kitten3d/v8-builds/releases/download/v13.6.233.17/v8-module-13.6.233.17.tar.gz",
+    "integrity": "sha256-cFL9UCJuIPnLPNSMKgqpPd/6MSFWLFUwIOr4SSYZAcU=",
+    "strip_prefix": "v8-module-13.6.233.17"
+}
