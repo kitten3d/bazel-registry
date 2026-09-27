@@ -1,0 +1,10 @@
+module(
+    name = "dawn",
+    version = "20260214.164635.1",
+)
+
+bazel_dep(name = "rules_cc", version = "0.2.16")
+bazel_dep(name = "platforms", version = "1.0.0")
+
+dawn_binaries = use_extension("//:extensions.bzl", "dawn_binaries")
+use_repo(dawn_binaries, "dawn_bin")
