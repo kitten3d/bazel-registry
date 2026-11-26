@@ -1,0 +1,16 @@
+{
+    "homepage": "https://github.com/wolfpld/tracy",
+    "maintainers": [
+        {
+            "name": "Michael Field",
+            "github": "mfield4"
+        }
+    ],
+    "repository": [
+        "github:wolfpld/tracy"
+    ],
+    "versions": [
+        "0.15.0"
+    ],
+    "yanked_versions": {}
+}
