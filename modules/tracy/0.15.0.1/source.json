@@ -1,0 +1,9 @@
+{
+    "url": "https://github.com/wolfpld/tracy/archive/refs/tags/v0.15.0.tar.gz",
+    "integrity": "sha256-PVfaVKpn14ddoej+zQvVlXZ1zvc8J91Sv/tquNKQpeY=",
+    "strip_prefix": "tracy-0.15.0",
+    "overlay": {
+        "MODULE.bazel": "sha256-C59NGYkSL1KIScdSB94mDQnqlSopQ756ce1znrlbF3o=",
+        "BUILD.bazel": "sha256-KyosnRRuhHkpi3181svER4qCNfd6DuhYJToExAnhuao="
+    }
+}

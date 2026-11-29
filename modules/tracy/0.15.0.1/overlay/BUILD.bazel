@@ -1,0 +1,53 @@
+# Registry overlay — upstream ships no Bazel files. One target at the repo root
+# so consumers write @tracy and #include <tracy/TracyC.h> or <tracy/Tracy.hpp>.
+#
+# Globs are sanctioned here by the workspace no-glob exception for vendored
+# third-party trees we don't author.
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+# Upstream's single-file client build: TracyClient.cpp includes the sources
+# under client/, common/, and libbacktrace/ itself, so they are textual inputs
+# and never compiled on their own.
+#
+# The defines propagate to every consumer on purpose. TRACY_ENABLE turns the
+# client on; TRACY_ON_DEMAND (no data gathered until a viewer connects) changes
+# the layout of the C zone context, so client and callers must agree;
+# TRACY_ONLY_LOCALHOST keeps the listening socket off other interfaces.
+# TRACY_NO_SYSTEM_TRACING stops the client opening perf events on the process
+# at startup. Without it a 10 kHz sampler runs whether or not a viewer is
+# connected, which raised a consumer's median frame time by about 9% and
+# competes with `perf record` for hardware counters.
+# Depend on this target only from builds that mean to profile: linking it
+# starts Tracy's background thread.
+cc_library(
+    name = "tracy",
+    srcs = ["public/TracyClient.cpp"],
+    hdrs = glob([
+        "public/tracy/*.h",
+        "public/tracy/*.hpp",
+    ]),
+    defines = [
+        "TRACY_ENABLE",
+        "TRACY_ON_DEMAND",
+        "TRACY_ONLY_LOCALHOST",
+        "TRACY_NO_SYSTEM_TRACING",
+    ],
+    includes = ["public"],
+    linkopts = select({
+        "@platforms//os:windows": [
+            "ws2_32.lib",
+            "dbghelp.lib",
+            "secur32.lib",
+        ],
+        "//conditions:default": [
+            "-pthread",
+            "-ldl",
+        ],
+    }),
+    textual_hdrs = glob([
+        "public/client/**",
+        "public/common/**",
+        "public/libbacktrace/**",
+    ]),
+    visibility = ["//visibility:public"],
+)

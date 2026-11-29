@@ -10,7 +10,8 @@
         "github:wolfpld/tracy"
     ],
     "versions": [
-        "0.15.0"
+        "0.15.0",
+        "0.15.0.1"
     ],
     "yanked_versions": {}
 }
