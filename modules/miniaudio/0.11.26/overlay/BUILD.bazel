@@ -1,0 +1,20 @@
+# Registry overlay — upstream ships no Bazel files. One target at the repo root
+# so consumers write @miniaudio and #include <miniaudio.h>. Device backends are
+# loaded at run time (dlopen), so nothing links an audio library.
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+cc_library(
+    name = "miniaudio",
+    srcs = ["miniaudio.c"],
+    hdrs = ["miniaudio.h"],
+    includes = ["."],
+    linkopts = select({
+        "@platforms//os:linux": [
+            "-ldl",
+            "-lm",
+            "-lpthread",
+        ],
+        "//conditions:default": [],
+    }),
+    visibility = ["//visibility:public"],
+)

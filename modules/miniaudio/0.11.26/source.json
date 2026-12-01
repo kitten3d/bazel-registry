@@ -1,0 +1,9 @@
+{
+    "url": "https://github.com/mackron/miniaudio/archive/refs/tags/0.11.26.tar.gz",
+    "integrity": "sha256-g4ulWiHJFCrfe3a9xDUeXNi3rhKPRrJewl+UrplpxgA=",
+    "strip_prefix": "miniaudio-0.11.26",
+    "overlay": {
+        "MODULE.bazel": "sha256-n4a63kHVKXGe5DZCIJS+3rVr4sdoa82acfTiYhQaN5s=",
+        "BUILD.bazel": "sha256-feRniNC+99/tnDtwQyMZZ0eyaynYNNjuEcXwGYcLLb4="
+    }
+}

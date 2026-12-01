@@ -1,0 +1,15 @@
+# miniaudio — not in BCR (verified absent 2026-12-01). Upstream ships CMake
+# only; the overlay supplies this MODULE.bazel and a root BUILD.bazel that
+# compiles miniaudio.c with upstream's defaults. The extras (stb_vorbis, the
+# libvorbis and libopus decoders, the node examples) are not built.
+module(
+    name = "miniaudio",
+    version = "0.11.26",
+    bazel_compatibility = [">=7.2.1"],
+    compatibility_level = 0,
+)
+
+bazel_dep(name = "rules_cc", version = "0.2.17")
+
+# For the link-option select in BUILD.bazel (@platforms//os:linux).
+bazel_dep(name = "platforms", version = "1.0.0")
