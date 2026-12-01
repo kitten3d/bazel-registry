@@ -1,0 +1,9 @@
+{
+    "url": "https://github.com/mikke89/RmlUi/archive/refs/tags/6.3.tar.gz",
+    "integrity": "sha256-2Xcpi7YUdhDlmE1duF3fKEAg1lWocTkT9pggdPHb3t4=",
+    "strip_prefix": "RmlUi-6.3",
+    "overlay": {
+        "MODULE.bazel": "sha256-U6AwiUSUsNlHnXL8cy5CEzrSe61ly47IQi0erk31Hm8=",
+        "BUILD.bazel": "sha256-4wE3/sBIW2qRTcWDDHPigddm/4OGZ+omVqBXEi5K6/Q="
+    }
+}

@@ -1,0 +1,28 @@
+# Registry overlay — upstream ships no Bazel files. One target at the repo root
+# so consumers write @rmlui and #include <RmlUi/Core.h>.
+#
+# Globs are sanctioned here by the workspace no-glob exception for vendored
+# third-party trees we don't author.
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+cc_library(
+    name = "rmlui",
+    srcs = glob([
+        "Source/Core/**/*.cpp",
+        "Source/Core/**/*.h",
+        "Source/Core/**/*.inl",
+    ]),
+    hdrs = glob([
+        "Include/RmlUi/Config/**",
+        "Include/RmlUi/Core/**",
+    ]) + ["Include/RmlUi/Core.h"],
+    # Propagates: every consumer must agree that the library is static.
+    defines = ["RMLUI_STATIC_LIB"],
+    includes = ["Include"],
+    local_defines = [
+        "RMLUI_FONT_ENGINE_FREETYPE",
+        'RMLUI_VERSION=\\"6.3\\"',
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["@freetype"],
+)
