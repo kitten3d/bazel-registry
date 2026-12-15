@@ -1,0 +1,11 @@
+# Registry overlay — upstream has no Bazel files. One target at the repo root
+# so consumers write @mikktspace and #include <mikktspace.h>.
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+cc_library(
+    name = "mikktspace",
+    srcs = ["mikktspace.c"],
+    hdrs = ["mikktspace.h"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)

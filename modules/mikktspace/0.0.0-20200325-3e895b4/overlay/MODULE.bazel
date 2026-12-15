@@ -1,0 +1,12 @@
+# MikkTSpace — not in BCR (verified absent 2026-12-13). Upstream has no tags,
+# no releases and no build files; this pins the head of master (2020-03-25).
+# The overlay supplies this MODULE.bazel and a root BUILD.bazel that compiles
+# mikktspace.c.
+module(
+    name = "mikktspace",
+    version = "0.0.0-20200325-3e895b4",
+    bazel_compatibility = [">=7.2.1"],
+    compatibility_level = 0,
+)
+
+bazel_dep(name = "rules_cc", version = "0.2.17")

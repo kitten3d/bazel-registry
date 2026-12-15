@@ -1,0 +1,9 @@
+{
+    "url": "https://github.com/mmikk/MikkTSpace/archive/3e895b49d05ea07e4c2133156cfa94369e19e409.tar.gz",
+    "integrity": "sha256-rrpl3e6FpnkTPVENcdALEI9gN1L5CxW57Pd3cDP241E=",
+    "strip_prefix": "MikkTSpace-3e895b49d05ea07e4c2133156cfa94369e19e409",
+    "overlay": {
+        "MODULE.bazel": "sha256-OvWfA6SU16h2vgf8iS1pi8iLnplZ8fqX2Rl8z7vh96c=",
+        "BUILD.bazel": "sha256-Q4oki0PgzU8Lg+qqad8CzD2ed4bSGFmUMSV7kj6kwRU="
+    }
+}
